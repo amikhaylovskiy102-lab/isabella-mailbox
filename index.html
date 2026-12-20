@@ -42,7 +42,7 @@ dialog{border:1px solid var(--line);width:min(470px,calc(100% - 28px));border-ra
 <div id="maintenanceBody" hidden><div class="status-top" id="deviceCard"><div class="status-icon">●</div><div><strong id="deviceStatus">Checking…</strong><small id="deviceSeen">Waiting for status</small></div></div>
 <div class="metrics"><div class="metric"><small>Firmware</small><b id="fw">—</b></div><div class="metric"><small>Uptime at last check</small><b id="uptime">—</b></div><div class="metric"><small>Wi-Fi signal</small><b id="signal">—</b></div><div class="metric"><small>Command</small><b id="commandState">—</b></div></div>
 <div class="command"><button type="button" class="secondary danger" id="restart" disabled>Restart mailbox</button><button type="button" class="secondary" id="checkUpdate" disabled>Check for firmware updates</button><button type="button" class="secondary" id="lock">Lock maintenance</button></div>
-<div class="hint">Restart requests expire after 5 minutes. The mailbox waits until it is safe to act. A frozen or disconnected device requires a physical power cycle.</div></div>
+<div class="hint">Commands wait up to 5 minutes for the mailbox. Restart is confirmed only after a new boot is reported. A frozen or disconnected mailbox may still need a physical power cycle.</div></div>
 <div id="maintenanceMessage" class="dialog-msg" role="status"></div></dialog>
 <script>
 
@@ -179,24 +179,32 @@ async function admin(action='status'){
  if(res.status===403){accessKey='';$('unlockForm').hidden=false;$('maintenanceBody').hidden=true;statusMessage('Incorrect maintenance key.');return}
  if(!res.ok)throw Error(d.error||'Maintenance unavailable');
  ok=true;$('unlockForm').hidden=true;$('maintenanceBody').hidden=false;$('maintenanceKey').value='';
- $('deviceStatus').textContent=d.last_seen?(d.online?'Online · recent contact':'Offline · no recent contact'):'Waiting for Release 7';
- $('deviceSeen').textContent=d.last_seen?'Last contact '+fmt(d.last_seen):'Install Release 7 to connect maintenance.';
+ $('deviceStatus').textContent=d.last_seen?(d.online?'Online · recent contact':'Offline · no recent contact'):'Waiting for mailbox';
+ $('deviceSeen').textContent=d.last_seen?'Last contact '+fmt(d.last_seen):'Install the latest firmware to connect maintenance.';
  $('deviceCard').dataset.tone=d.online?'success':'';
  $('fw').textContent=d.firmware?'Release '+d.firmware:'—';
  const sec=d.uptime_seconds;$('uptime').textContent=sec==null?'—':sec>=3600?Math.floor(sec/3600)+'h '+Math.floor(sec%3600/60)+'m':Math.floor(sec/60)+'m '+sec%60+'s';
  $('signal').textContent=d.rssi==null?'—':d.rssi+' dBm';
  const state=d.command_state, name=d.command==='restart'?'Restart':'Update check';
- const label={queued:'Queued',dispatched:d.command==='restart'?'Restarting':'Requested',completed:d.command==='restart'?'Reconnected':'Check requested',expired:'Expired'};
+ const detail=d.command_detail;
+ const reasons={ready:'Waiting for the next device check.',settings:'Waiting for settings to close.',deferred:'Waiting for the flag and photo to finish.',update_pending:'Waiting for the current update.',legacy:'Waiting for idle. Release 7 can defer while a photo is displayed.'};
+ const label={queued:'Queued',dispatched:d.accepted_at?'Accepted':'Sent to device',completed:d.command==='restart'?'Restart confirmed':({current:'Up to date',installed:'Update installed',failed:'Update failed',legacy:'Check requested'}[detail]||'Check finished'),expired:'Timed out'};
  $('commandState').textContent=state&&label[state]?label[state]:'None';
  const busy=state==='queued'||state==='dispatched';$('restart').disabled=$('checkUpdate').disabled=!d.online||busy;
- statusMessage(action==='status'?(state==='expired'?name+' expired. You may try again.':''):name+' queued. Waiting for the mailbox.');
+ let msg='';
+ if(state==='queued')msg=name+' queued. '+(reasons[d.blocker]||'Waiting for mailbox heartbeat.');
+ else if(state==='dispatched')msg=d.accepted_at?(d.command==='restart'?'Restart accepted. Waiting for a new boot.':'Update check accepted. Waiting for its result.'):'Command sent. Waiting for device acknowledgement.';
+ else if(state==='expired')msg=name+' timed out without confirmation. You may try again.';
+ else if(state==='completed')msg=d.command==='restart'?'Restart confirmed. The mailbox reported a new boot.':({current:'The mailbox already has the latest signed release.',installed:'The mailbox verified and booted the update.',failed:'The mailbox could not verify or install the update. Check the serial monitor.',legacy:'Release 7 received the update request; its outcome is not reported.'}[detail]||'Update check finished.');
+ if(d.firmware && d.firmware<8 && !busy)msg+=(msg?' ':'')+'Install Release 8 for improved command handling.';
+ statusMessage(msg);
  }catch(e){if(key===accessKey)statusMessage(e.message||'Maintenance unavailable.')}
  finally{adminBusy=false;$('unlock').disabled=false;if(dlg.open&&accessKey)adminTimer=setTimeout(()=>admin(),ok?10000:15000)}
 }
 $('maintenance').onclick=()=>{dlg.showModal();if(accessKey)admin();else $('maintenanceKey').focus()};
 $('closeMaintenance').onclick=()=>dlg.close();dlg.addEventListener('close',()=>clearTimeout(adminTimer));
 $('unlockForm').onsubmit=e=>{e.preventDefault();accessKey=$('maintenanceKey').value.trim();admin()};
-$('restart').onclick=()=>{if(confirm('Restart the mailbox when it is idle?'))admin('restart')};
+$('restart').onclick=()=>{if(confirm('Restart the mailbox? It will wait for active input or flag movement to finish.'))admin('restart')};
 $('checkUpdate').onclick=()=>admin('update');
 $('lock').onclick=()=>{accessKey='';clearTimeout(adminTimer);$('maintenanceBody').hidden=true;$('unlockForm').hidden=false;$('maintenanceKey').value='';statusMessage('Maintenance locked.')};
 $('preview').addEventListener('dragover',e=>{if(!sending)e.preventDefault()});
