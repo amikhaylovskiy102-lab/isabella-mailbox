@@ -179,7 +179,7 @@ async function admin(action='status'){
  if(res.status===403){accessKey='';$('unlockForm').hidden=false;$('maintenanceBody').hidden=true;statusMessage('Incorrect maintenance key.');return}
  if(!res.ok)throw Error(d.error||'Maintenance unavailable');
  ok=true;$('unlockForm').hidden=true;$('maintenanceBody').hidden=false;$('maintenanceKey').value='';
- $('deviceStatus').textContent=d.last_seen?(d.online?'Online · recent contact':'Offline · no recent contact'):'Waiting for mailbox';
+ $('deviceStatus').textContent=d.last_seen?(d.online?'Online · recent contact':(d.accepted_at&&d.command_state==='dispatched'?'Maintenance in progress · awaiting contact':'Offline · no recent contact')):'Waiting for mailbox';
  $('deviceSeen').textContent=d.last_seen?'Last contact '+fmt(d.last_seen):'Install the latest firmware to connect maintenance.';
  $('deviceCard').dataset.tone=d.online?'success':'';
  $('fw').textContent=d.firmware?'Release '+d.firmware:'—';
