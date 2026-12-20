@@ -158,7 +158,7 @@ async function checkReceipt(){
   if(!res.ok)throw Error('status');
   const d=await res.json();if(receipt?.id===id){receipt.delivered=d.delivered||receipt.delivered;receipt.opened=d.confirmed||receipt.opened;storeReceipt()}
  }catch{unavailable=true}
- finally{receiptBusy=false;drawStatus(unavailable&&receipt?.id===id);if(receipt&&!receipt.opened&&!document.hidden)receiptTimer=setTimeout(checkReceipt,10000)}
+ finally{receiptBusy=false;drawStatus(unavailable&&receipt?.id===id);if(receipt&&!receipt.opened&&!document.hidden)receiptTimer=setTimeout(checkReceipt,300000)}
 }
 $('refreshReceipt').onclick=checkReceipt;$('forget').onclick=()=>showReceipt('');
 document.addEventListener('visibilitychange',()=>{clearTimeout(receiptTimer);if(!document.hidden)checkReceipt()});
