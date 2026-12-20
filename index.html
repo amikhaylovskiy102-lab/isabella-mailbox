@@ -18,6 +18,10 @@ button{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:17px;f
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tools button{font-size:14px;padding:10px 6px;border:1px solid #454545;background:#292929;color:#fff;border-radius:10px}.tools button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}.tools button:last-child{grid-column:1/-1}
 .zoom-row{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px}.zoom-row input{flex:1;min-width:0;accent-color:#fff}.zoom-row output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
 #editor[hidden]{display:none}#send{margin-top:10px}#status{min-height:24px;margin-top:12px;font-size:14px;overflow-wrap:anywhere}.small{font-size:12px;opacity:.55;margin-top:8px}
+#receipt{margin-top:14px;border-top:1px solid #444;padding-top:14px}
+#receipt small{display:block;color:#bbb;line-height:1.45;margin-top:6px}
+#forget{float:right;width:auto;padding:4px 8px;min-height:28px;font-size:12px;background:#343434;color:white}
+#confirmation{font-size:15px;display:block;margin-top:5px}
 </style>
 </head>
 <body><main class="card">
@@ -35,6 +39,7 @@ button{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:17px;f
 </div>
 <button id="send" disabled>Send photo</button><div id="status" role="status"></div>
 <div class="small">The mailbox checks every 10 seconds and only redraws when the photo changes.</div>
+<section id="receipt" hidden><button type="button" id="forget">Clear</button><small>LAST PHOTO SENT FROM THIS BROWSER</small><strong id="confirmation" role="status"></strong><small>Confirmation is optional. It appears after the mailbox displays the photo and connects to Wi-Fi. Refresh after 30 minutes to check again.</small></section>
 </main><script>
 const UPLOAD_URL='https://jfzjrudshkkeeweavcuq.supabase.co/functions/v1/isabella-upload';
 const W=320,H=240,EXPECTED_BYTES=W*H*2;
@@ -82,8 +87,45 @@ fileInput.addEventListener('change',()=>{
  img.onload=()=>{URL.revokeObjectURL(url);if(current!==selection)return;try{if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid image dimensions');image=img;mode='fill';turn=0;zoom=1;cx=W/2;cy=H/2;controls();flushDraw();editor.hidden=false;statusEl.textContent='Ready • 150 KB • RGB565';}catch(e){image=null;editor.hidden=true;flushDraw();statusEl.textContent='Could not prepare this photo.';}finally{loading=false;setBusy();}};
  img.onerror=()=>{URL.revokeObjectURL(url);if(current!==selection)return;loading=false;setBusy();statusEl.textContent='That image could not be opened. Try a JPEG or PNG.';};img.src=url;
 });
+// The sender's random receipt stays in this browser and never goes into a URL.
+const receiptKey='isabella.lastReceipt.v1', receiptBox=$('receipt');
+let checksLeft=60;
+let lastReceipt='', nextReceiptCheck;
+function showReceipt(id){
+ clearTimeout(nextReceiptCheck);
+ checksLeft=60;
+ lastReceipt=id||'';
+ try{if(id)localStorage.setItem(receiptKey,id);else localStorage.removeItem(receiptKey);}catch{}
+ receiptBox.hidden=!id;
+ if(!id)return;
+ $('confirmation').textContent='Sent · No opening confirmed';
+ checkReceipt();
+}
+async function checkReceipt(){
+ clearTimeout(nextReceiptCheck);
+ const id=lastReceipt;
+ if(!id||document.hidden)return;
+ const stop=new AbortController(), timer=setTimeout(()=>stop.abort(),10000);
+ try{
+  const res=await fetch(UPLOAD_URL.replace(/upload$/,'receipt'),{method:'POST',body:id,cache:'no-store',signal:stop.signal});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(id!==lastReceipt)return;
+  if(data.confirmed){
+   $('confirmation').textContent='Opened ✓ · Confirmed '+new Date(data.confirmed).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+   return;
+  }
+  $('confirmation').textContent='Sent · No opening confirmed';
+ }catch{if(id===lastReceipt)$('confirmation').textContent='Sent · Status unavailable. Retrying…';}
+ finally{clearTimeout(timer);}
+ if(id===lastReceipt&&checksLeft-- > 0)nextReceiptCheck=setTimeout(checkReceipt,30000);
+}
+$('forget').onclick=()=>showReceipt('');
+document.addEventListener('visibilitychange',checkReceipt);
+window.addEventListener('storage',e=>{if(e.key===receiptKey)showReceipt(e.newValue);});
+try{const saved=localStorage.getItem(receiptKey);if(saved)showReceipt(saved);}catch{}
 sendButton.addEventListener('click',async()=>{
  if(!image||loading||sending)return;sending=true;pointers.clear();setBusy();statusEl.textContent='Sending…';
- try{flushDraw();const preparedBlob=canvasToRGB565Blob();if(preparedBlob.size!==EXPECTED_BYTES)throw Error('Invalid image size');const response=await fetch(UPLOAD_URL,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:preparedBlob,cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||data.error||'Upload failed');statusEl.textContent='Sent ✓';}catch(e){statusEl.textContent='Upload failed: '+e.message;}finally{sending=false;setBusy();}
+ try{flushDraw();const preparedBlob=canvasToRGB565Blob();if(preparedBlob.size!==EXPECTED_BYTES)throw Error('Invalid image size');const response=await fetch(UPLOAD_URL,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:preparedBlob,cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||data.error||'Upload failed');statusEl.textContent='Sent ✓';showReceipt(data.receipt);}catch(e){statusEl.textContent='Upload failed: '+e.message;}finally{sending=false;setBusy();}
 });
 </script></body></html>
