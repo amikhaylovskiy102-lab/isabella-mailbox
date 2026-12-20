@@ -1,51 +1,56 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<title>Send to Isabella</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f3ef"><title>Isabella · Mailbox</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#111;color:#fff;display:grid;place-items:center;padding:16px}
-.card{width:min(460px,100%);background:#1b1b1b;border:1px solid #2a2a2a;border-radius:22px;padding:20px;box-shadow:0 16px 50px #0008}
-h1{font-size:25px;margin:0 0 8px}p{opacity:.76;margin:0 0 18px;line-height:1.45}
-input[type=file]{display:block;width:100%;margin:8px 0 16px}
-canvas{display:block;width:100%;aspect-ratio:4/3;background:#000;outline:1px solid #444;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}canvas:active{cursor:grabbing}
-.preview-label{font-size:12px;color:#bbb;display:flex;justify-content:space-between;margin-bottom:7px}
-.hint{font-size:12px;color:#aaa;line-height:1.4;margin:10px 0 12px}
-button{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:750;background:#fff;color:#111;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tools button{font-size:14px;padding:10px 6px;border:1px solid #454545;background:#292929;color:#fff;border-radius:10px}.tools button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}.tools button:last-child{grid-column:1/-1}
-.zoom-row{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px}.zoom-row input{flex:1;min-width:0;accent-color:#fff}.zoom-row output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
-#editor[hidden]{display:none}#send{margin-top:10px}#status{min-height:24px;margin-top:12px;font-size:14px;overflow-wrap:anywhere}.small{font-size:12px;opacity:.55;margin-top:8px}
-#receipt{margin-top:14px;border-top:1px solid #444;padding-top:14px}
-#receipt small{display:block;color:#bbb;line-height:1.45;margin-top:6px}
-#forget{float:right;width:auto;padding:4px 8px;min-height:28px;font-size:12px;background:#343434;color:white}
-#confirmation{font-size:15px;display:block;margin-top:5px}
-</style>
-</head>
-<body><main class="card">
-<h1>Send to Isabella</h1><p>Choose a photo, adjust its crop and send exactly the framing shown in the mailbox preview.</p>
-<input id="file" type="file" accept="image/*" aria-label="Choose photo">
-<div class="preview-label"><span>Mailbox preview</span><span>320 × 240</span></div>
-<canvas id="canvas" width="320" height="240" aria-label="Photo preview; drag to reposition, pinch to zoom"></canvas>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#201c1b;background:#f7f3ef;--ink:#201c1b;--muted:#776c67;--line:#e6ddd6;--rose:#a72d4c;--soft:#f8e8eb;--green:#26734a;--white:#fff;--shadow:0 10px 35px #38201a08}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #db8da4;outline-offset:2px}[hidden]{display:none!important}
+.shell{max-width:1152px;margin:auto;padding:0 28px 40px}.top{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.brand{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:750;letter-spacing:-.03em}.brandmark{width:42px;height:42px;display:grid;place-items:center;background:var(--rose);color:#fff;border-radius:13px;font-size:22px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.01em;margin-top:2px}.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 15px;font-size:13px;font-weight:700;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.hero{margin:34px 0 24px}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.04em;margin:0 0 8px;font-weight:400}.hero p{margin:0;color:var(--muted);font-size:15px}.dashboard{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:20px;align-items:start}.card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow)}h2{font-size:17px;letter-spacing:-.03em;margin:0;font-weight:750}.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;gap:8px}.pill{font-size:11px;font-weight:700;border-radius:20px;padding:5px 9px;background:var(--soft);color:var(--rose)}.preview-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin:12px 0 8px}.preview-stage{position:relative;padding:12px;background:#292423;border-radius:15px;box-shadow:inset 0 0 0 1px #392f2b}canvas{display:block;width:100%;aspect-ratio:4/3;touch-action:none;background:#151212;border-radius:6px;cursor:grab;user-select:none;-webkit-user-select:none}canvas:active{cursor:grabbing}.empty{position:absolute;inset:12px;background:#292423c9;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;font-weight:600;border-radius:6px;cursor:pointer}.empty .plus{font-size:32px;font-weight:300;color:#ffc4d4}.empty small{font-weight:400;color:#e3cbc9}.file{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 10px}.file label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}.file input{position:absolute;width:1px;height:1px;opacity:0}.file input:focus-visible+label{outline:3px solid #db8da4;outline-offset:2px}.filename{font-size:12px;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:10px 0}.tools button,.tabs button,.small-btn{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 5px;font-size:12px;font-weight:650}.tools button[aria-pressed=true]{background:var(--soft);border-color:#e7a7b9;color:var(--rose)}.zoom-row,.slider-label{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted)}input[type=range]{flex:1;min-width:0;accent-color:var(--rose)}output{min-width:37px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}.hint{color:var(--muted);font-size:12px;margin:9px 0;font-weight:400;line-height:1.45}.edit-section{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}.text-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.text-head button{padding:8px 12px;color:var(--rose);border-color:#ead2da}.layer-select{display:flex;gap:6px;align-items:center;margin-top:10px}.layer-select select{flex:1;min-width:0}.layer-select button{padding:10px;border:1px solid var(--line);background:white;color:#9d253d;border-radius:9px;font-size:12px}textarea,select,input[type=password]{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:10px;width:100%;resize:vertical}textarea{margin:9px 0 6px;min-height:62px;max-height:140px}.text-options{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:9px;margin:8px 0 10px}.text-options label,.field{font-size:11px;color:var(--muted);display:grid;gap:5px}.text-options input[type=color]{width:100%;height:39px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#fff}.text-controls{display:grid;gap:8px}.check{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}input[type=checkbox]{accent-color:var(--rose)}.primary{display:block;width:100%;border:0;border-radius:12px;background:var(--rose);color:#fff;padding:14px 18px;font-weight:750;font-size:15px}.primary:hover:not(:disabled){background:#8b2440}#send{margin-top:18px}#status{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere;min-height:17px}
+.statuscard{position:sticky;top:16px}.status-top{display:flex;gap:11px;align-items:center;margin:20px 0;padding:15px;background:#f7f3ef;border-radius:12px}.status-top[data-tone=success]{background:#eaf5ec}.status-top[data-tone=bad]{background:#fff1e6}.status-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--rose);font-weight:900;font-size:17px;flex:none}.status-top strong{display:block;font-size:16px}.status-top small{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.4}.steps{margin:17px 0 0}.step{display:flex;gap:11px;margin:0;align-items:center;position:relative;padding-bottom:16px}.step:not(:last-child):after{content:"";width:1px;background:var(--line);position:absolute;top:25px;bottom:0;left:12px}.dot{height:26px;width:26px;display:grid;place-items:center;flex:none;border-radius:50%;border:1px solid var(--line);font-size:13px;color:#a79991;background:#f8f6f4}.step.done .dot{background:#e7f3e9;border-color:#e7f3e9;color:var(--green)}.step b{font-size:13px}.step small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.status-actions{display:flex;justify-content:space-between;gap:8px;margin:14px 0 0}.status-actions button{font-size:12px;border:none;background:none;color:var(--rose);font-weight:700;padding:5px 0}.footer-note{border-top:1px solid var(--line);margin-top:15px;padding-top:14px;font-size:12px;line-height:1.5;color:var(--muted)}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:26px}
+dialog{border:1px solid var(--line);width:min(470px,calc(100% - 28px));border-radius:20px;padding:24px;color:var(--ink);background:#fff;box-shadow:0 20px 60px #14090e33}dialog::backdrop{background:#20181bb0;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.close{background:none;border:none;font-size:24px;color:var(--muted);padding:3px 7px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.metric{border:1px solid var(--line);border-radius:12px;padding:11px;background:#faf8f6}.metric small{color:var(--muted);font-size:11px;display:block}.metric b{display:block;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.command{display:grid;gap:9px}.command button{width:100%}.danger{color:#9e2945;border-color:#e4b9c5}.dialog-msg{color:var(--muted);font-size:12px;line-height:1.45;margin-top:12px;min-height:18px}.command-status{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;margin:10px 0;color:var(--muted)}#unlockForm{display:grid;gap:10px}
+@media(max-width:740px){.shell{padding:0 14px 24px}.top{height:68px}.brandmark{width:35px;height:35px}.brand{font-size:15px}.secondary{padding:10px 11px;font-size:12px}.hero{margin:24px 0 18px}.hero p{font-size:13px}.dashboard{grid-template-columns:1fr;gap:14px}.card{padding:17px;border-radius:16px}.statuscard{position:static}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools button{font-size:11px}.footer{margin-top:18px}}
+</style></head>
+<body><div class="shell"><header class="top"><div class="brand"><div class="brandmark" aria-hidden="true">♥</div><div>Isabella's Mailbox<small>Send a little love</small></div></div><button type="button" class="secondary" id="maintenance">⚙ Mailbox maintenance</button></header>
+<div class="hero"><h1>Send a photo to Isabella.</h1><p>Make it yours, preview it, and send it straight to her mailbox.</p></div>
+<main class="dashboard">
+<section class="card"><div class="card-head"><h2>Compose photo</h2><span class="pill">320 × 240</span></div>
+<div class="file"><input id="file" type="file" accept="image/*" aria-label="Choose photo"><label class="secondary" for="file">Choose photo</label><span class="filename" id="filename">No photo selected</span></div>
+<div class="preview-label"><span>Mailbox preview</span><span>4:3 screen</span></div>
+<div class="preview-stage" id="preview"><canvas id="canvas" width="320" height="240" aria-label="Final photo preview. Drag to reposition, pinch to zoom."></canvas><label id="empty" for="file" class="empty"><span class="plus">+</span>Choose a photo<small>or drop it here</small></label></div>
 <div id="editor" hidden>
-<div class="hint">Drag to reposition • Pinch or use the slider to zoom • Fit keeps the entire photo at 1×.</div>
-<div class="tools">
-<button id="fill" type="button" aria-pressed="true">Fill screen</button><button id="fit" type="button" aria-pressed="false">Fit entire photo</button>
-<button id="left" type="button">↶ Rotate left</button><button id="right" type="button">↷ Rotate right</button><button id="reset" type="button">Reset crop</button>
-</div>
+<div class="hint">Drag the photo to frame it. Pinch or zoom for a closer crop.</div>
+<div class="tools"><button type="button" id="fill" aria-pressed="true">Fill screen</button><button type="button" id="fit" aria-pressed="false">Fit photo</button><button type="button" id="reset">Reset crop</button><button type="button" id="left">↶ Rotate left</button><button type="button" id="right">↷ Rotate right</button></div>
 <label class="zoom-row" for="zoom">Zoom <input id="zoom" type="range" min="1" max="5" step="0.01" value="1"><output id="zoomValue">1.00×</output></label>
-</div>
-<button id="send" disabled>Send photo</button><div id="status" role="status"></div>
-<div class="small">The mailbox checks every 10 seconds and only redraws when the photo changes.</div>
-<section id="receipt" hidden><button type="button" id="forget">Clear</button><small>LAST PHOTO SENT FROM THIS BROWSER</small><strong id="confirmation" role="status"></strong><small>Confirmation is optional. It appears after the mailbox displays the photo and connects to Wi-Fi. Refresh after 30 minutes to check again.</small></section>
-</main><script>
+<div class="edit-section"><div class="text-head"><h2>Photo text</h2><button type="button" class="small-btn" id="addText">+ Add text</button></div>
+<div id="textFields" hidden><div class="layer-select"><select id="layers" aria-label="Choose text layer"></select><button type="button" id="removeText">Remove</button></div><textarea id="message" rows="2" maxlength="160" placeholder="Write something sweet…" aria-label="Text on photo"></textarea>
+<div class="text-options"><label>Font<select id="font"><option value="sans">Modern sans</option><option value="serif">Classic serif</option><option value="script">Handwritten</option><option value="mono">Typewriter</option><option value="bold">Bold headline</option><option value="italic">Elegant italic</option></select></label><label>Color<input id="textColor" type="color" value="#ffffff" aria-label="Text color"></label></div>
+<div class="text-controls"><label class="slider-label">Size <input id="textSize" type="range" min="10" max="64" value="24"><output id="textSizeOut">24</output></label><label class="slider-label">Left/right <input id="textX" type="range" min="0" max="320" value="160"></label><label class="slider-label">Up/down <input id="textY" type="range" min="0" max="240" value="120"></label><label class="check"><input type="checkbox" id="outline" checked> Add contrasting outline</label><label class="check"><input type="checkbox" id="moveText"> Drag selected text on preview</label></div>
+</div></div></div>
+<button id="send" class="primary" disabled>Send photo&nbsp; →</button><div id="status" role="status">Choose a photo to begin.</div>
+</section>
+<aside class="card statuscard"><div class="card-head"><h2>Delivery status</h2><span class="pill" id="receiptLabel">Latest photo</span></div>
+<div class="status-top" id="statusCard"><div class="status-icon" id="statusIcon" aria-hidden="true">○</div><div><strong id="confirmation" role="status">No photo sent yet</strong><small id="statusDetail">Your next photo will appear here.</small></div></div>
+<div class="steps" id="receipt" hidden>
+<div class="step" id="sentStep"><span class="dot">✓</span><div><b>Sent</b><small id="sentAt">Waiting</small></div></div>
+<div class="step" id="deliveredStep"><span class="dot">✓</span><div><b>Delivered</b><small id="deliveredAt">Waiting for mailbox</small></div></div>
+<div class="step" id="openedStep"><span class="dot">✓</span><div><b>Opened</b><small id="openedAt">Waiting for Isabella</small></div></div>
+<div class="status-actions"><button type="button" id="refreshReceipt">Refresh status</button><button type="button" id="forget">Clear status</button></div></div>
+<div class="footer-note">Delivery is confirmed when the mailbox saves the photo. If it has not confirmed after 5 minutes, we'll let you know. Late confirmations can still arrive.</div>
+</aside></main><footer class="footer">Made for Isabella ♥</footer></div>
+<dialog id="maintenanceDialog"><div class="dialog-head"><h2>Mailbox maintenance</h2><button type="button" class="close" id="closeMaintenance" aria-label="Close maintenance">×</button></div>
+<form id="unlockForm"><p class="hint">Enter your private maintenance key to manage the mailbox.</p><label class="field">Access key<input id="maintenanceKey" type="password" autocomplete="current-password" required></label><button class="primary" type="submit" id="unlock">Unlock</button></form>
+<div id="maintenanceBody" hidden><div class="status-top" id="deviceCard"><div class="status-icon">●</div><div><strong id="deviceStatus">Checking…</strong><small id="deviceSeen">Waiting for status</small></div></div>
+<div class="metrics"><div class="metric"><small>Firmware</small><b id="fw">—</b></div><div class="metric"><small>Uptime at last check</small><b id="uptime">—</b></div><div class="metric"><small>Wi-Fi signal</small><b id="signal">—</b></div><div class="metric"><small>Command</small><b id="commandState">—</b></div></div>
+<div class="command"><button type="button" class="secondary danger" id="restart" disabled>Restart mailbox</button><button type="button" class="secondary" id="checkUpdate" disabled>Check for firmware updates</button><button type="button" class="secondary" id="lock">Lock maintenance</button></div>
+<div class="hint">Restart requests expire after 5 minutes. The mailbox waits until it is safe to act. A frozen or disconnected device requires a physical power cycle.</div></div>
+<div id="maintenanceMessage" class="dialog-msg" role="status"></div></dialog>
+<script>
+
 const UPLOAD_URL='https://jfzjrudshkkeeweavcuq.supabase.co/functions/v1/isabella-upload';
 const W=320,H=240,EXPECTED_BYTES=W*H*2;
 const $=id=>document.getElementById(id);
 const fileInput=$('file'),canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true}),sendButton=$('send'),statusEl=$('status'),editor=$('editor'),zoomInput=$('zoom'),zoomValue=$('zoomValue'),fillButton=$('fill'),fitButton=$('fit');
-const editButtons=Array.from(editor.querySelectorAll('button,input'));
+const editButtons=Array.from(editor.querySelectorAll('button,input,select,textarea'));
 let image=null,mode='fill',turn=0,zoom=1,cx=160,cy=120,loading=false,sending=false,selection=0,frame=0;
 const pointers=new Map();
 function geometry(iw,ih,turn,mode,zoom){
@@ -61,6 +66,7 @@ function controls(){zoomInput.value=String(zoom);zoomValue.textContent=zoom.toFi
 function draw(){
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);if(!image)return;
  constrain();const g=geom();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.save();ctx.translate(cx,cy);ctx.rotate(turn*Math.PI/2);ctx.scale(g.scale,g.scale);ctx.drawImage(image,-image.naturalWidth/2,-image.naturalHeight/2);ctx.restore();
+ drawText();
  // Quantize the preview to the same RGB565 precision as the transmitted pixels.
  const pixels=ctx.getImageData(0,0,W,H),p=pixels.data;
  for(let i=0;i<p.length;i+=4){const r=p[i]>>3,g=p[i+1]>>2,b=p[i+2]>>3;p[i]=(r<<3)|(r>>2);p[i+1]=(g<<2)|(g>>4);p[i+2]=(b<<3)|(b>>2);}
@@ -76,56 +82,129 @@ fillButton.addEventListener('click',()=>setMode('fill'));fitButton.addEventListe
 function point(e){const b=canvas.getBoundingClientRect();return {x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height};}
 function midpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};}function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
 canvas.addEventListener('pointerdown',e=>{if(!image||loading||sending||pointers.size>=2||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,point(e));});
-canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!image||sending)return;e.preventDefault();const before=Array.from(pointers.values());pointers.set(e.pointerId,point(e));const after=Array.from(pointers.values());if(after.length===1){cx+=after[0].x-before[0].x;cy+=after[0].y-before[0].y;constrain();redraw();}else{const oldMid=midpoint(before[0],before[1]),newMid=midpoint(after[0],after[1]),d=distance(before[0],before[1]);if(d>0.5)changeZoom(zoom*distance(after[0],after[1])/d,oldMid.x,oldMid.y,newMid.x,newMid.y);}});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!image||sending)return;e.preventDefault();const before=Array.from(pointers.values());pointers.set(e.pointerId,point(e));const after=Array.from(pointers.values());if(after.length===1 && $('moveText').checked && chosen()){const a=chosen();a.x=Math.max(0,Math.min(W,a.x+after[0].x-before[0].x));a.y=Math.max(0,Math.min(H,a.y+after[0].y-before[0].y));$('textX').value=a.x;$('textY').value=a.y;redraw();}else if(after.length===1){cx+=after[0].x-before[0].x;cy+=after[0].y-before[0].y;constrain();redraw();}else{const oldMid=midpoint(before[0],before[1]),newMid=midpoint(after[0],after[1]),d=distance(before[0],before[1]);if(d>0.5)changeZoom(zoom*distance(after[0],after[1])/d,oldMid.x,oldMid.y,newMid.x,newMid.y);}});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>pointers.delete(e.pointerId));
-canvas.addEventListener('wheel',e=>{if(!image||sending)return;e.preventDefault();const p=point(e),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?240:1);changeZoom(zoom*Math.exp(-delta*.002),p.x,p.y);},{passive:false});
-function setBusy(){sendButton.disabled=!image||loading||sending;fileInput.disabled=sending;for(const el of editButtons)el.disabled=loading||sending;}
+canvas.addEventListener('wheel',e=>{if(!image||sending||$('moveText').checked)return;e.preventDefault();const p=point(e),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?240:1);changeZoom(zoom*Math.exp(-delta*.002),p.x,p.y);},{passive:false});
+function setBusy(){sendButton.disabled=!image||loading||sending;fileInput.disabled=sending;for(const el of editButtons)el.disabled=loading||sending;$('addText').disabled=sending||layers.length>=6;}
 function canvasToRGB565Blob(){const rgba=ctx.getImageData(0,0,W,H).data,out=new Uint8Array(EXPECTED_BYTES);let j=0;for(let i=0;i<rgba.length;i+=4){const r=rgba[i],g=rgba[i+1],b=rgba[i+2];const pixel=((r&0xF8)<<8)|((g&0xFC)<<3)|(b>>3);out[j++]=(pixel>>8)&0xFF;out[j++]=pixel&0xFF;}return new Blob([out],{type:'application/octet-stream'});}
 fileInput.addEventListener('change',()=>{
- const current=++selection,file=fileInput.files&&fileInput.files[0];image=null;loading=!!file;pointers.clear();editor.hidden=true;statusEl.textContent=file?'Opening photo…':'';setBusy();flushDraw();if(!file)return;
+ const current=++selection,file=fileInput.files&&fileInput.files[0];image=null;loading=!!file;pointers.clear();layers.length=0;selectedLayer=-1;$('moveText').checked=false;syncText();$('empty').hidden=false;$('filename').textContent=file?.name||'No photo selected';editor.hidden=true;statusEl.textContent=file?'Opening photo…':'';setBusy();flushDraw();if(!file)return;
  const url=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{URL.revokeObjectURL(url);if(current!==selection)return;try{if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid image dimensions');image=img;mode='fill';turn=0;zoom=1;cx=W/2;cy=H/2;controls();flushDraw();editor.hidden=false;statusEl.textContent='Ready • 150 KB • RGB565';}catch(e){image=null;editor.hidden=true;flushDraw();statusEl.textContent='Could not prepare this photo.';}finally{loading=false;setBusy();}};
+ img.onload=()=>{URL.revokeObjectURL(url);if(current!==selection)return;try{if(!img.naturalWidth||!img.naturalHeight)throw Error('Invalid image dimensions');image=img;mode='fill';turn=0;zoom=1;cx=W/2;cy=H/2;controls();flushDraw();editor.hidden=false;$('empty').hidden=true;statusEl.textContent='Ready to send.';}catch(e){image=null;editor.hidden=true;flushDraw();statusEl.textContent='Could not prepare this photo.';}finally{loading=false;setBusy();}};
  img.onerror=()=>{URL.revokeObjectURL(url);if(current!==selection)return;loading=false;setBusy();statusEl.textContent='That image could not be opened. Try a JPEG or PNG.';};img.src=url;
 });
-// The sender's random receipt stays in this browser and never goes into a URL.
-const receiptKey='isabella.lastReceipt.v1', receiptBox=$('receipt');
-let checksLeft=60;
-let lastReceipt='', nextReceiptCheck;
-function showReceipt(id){
- clearTimeout(nextReceiptCheck);
- checksLeft=60;
- lastReceipt=id||'';
- try{if(id)localStorage.setItem(receiptKey,id);else localStorage.removeItem(receiptKey);}catch{}
- receiptBox.hidden=!id;
- if(!id)return;
- $('confirmation').textContent='Sent · No opening confirmed';
- checkReceipt();
+const fonts={sans:'600 ${size}px Arial, sans-serif',serif:'600 ${size}px Georgia, serif',script:'${size}px "Comic Sans MS", "Brush Script MT", cursive',mono:'600 ${size}px "Courier New", monospace',bold:'900 ${size}px Arial, sans-serif',italic:'italic ${size}px Georgia, serif'};
+const layers=[];let selectedLayer=-1;
+function chosen(){return layers[selectedLayer]}
+function syncText(){
+ const a=chosen();$('textFields').hidden=!a;
+ $('layers').replaceChildren(...layers.map((layer,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=(i+1)+'. '+(layer.text.trim().slice(0,26)||'New text');return opt;}));
+ $('layers').value=String(selectedLayer);$('addText').disabled=sending||layers.length>=6;
+ if(!a)return;
+ $('message').value=a.text;$('font').value=a.font;$('textColor').value=a.color;$('textSize').value=a.size;$('textSizeOut').value=a.size;$('textX').value=a.x;$('textY').value=a.y;$('outline').checked=a.outline;
 }
-async function checkReceipt(){
- clearTimeout(nextReceiptCheck);
- const id=lastReceipt;
- if(!id||document.hidden)return;
- const stop=new AbortController(), timer=setTimeout(()=>stop.abort(),10000);
- try{
-  const res=await fetch(UPLOAD_URL.replace(/upload$/,'receipt'),{method:'POST',body:id,cache:'no-store',signal:stop.signal});
-  if(!res.ok)throw Error();
-  const data=await res.json();
-  if(id!==lastReceipt)return;
-  if(data.confirmed){
-   $('confirmation').textContent='Opened ✓ · Confirmed '+new Date(data.confirmed).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-   return;
+function drawText(){
+ for(const a of layers){
+  if(!a.text.trim())continue;
+  ctx.save();ctx.font=fonts[a.font].replace('${size}',a.size);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.fillStyle=a.color;ctx.strokeStyle='#151515';ctx.lineWidth=Math.max(1.4,a.size/12);
+  const lines=[];
+  for(const para of a.text.split('\n')){
+   let current='';
+   for(const ch of Array.from(para)){
+    if(current && ctx.measureText(current+ch).width>300){lines.push(current.trimEnd());current=ch.trimStart()}else current+=ch;
+   }
+   lines.push(current);
   }
-  $('confirmation').textContent='Sent · No opening confirmed';
- }catch{if(id===lastReceipt)$('confirmation').textContent='Sent · Status unavailable. Retrying…';}
- finally{clearTimeout(timer);}
- if(id===lastReceipt&&checksLeft-- > 0)nextReceiptCheck=setTimeout(checkReceipt,30000);
+  for(let i=0;i<lines.length;i++){const y=a.y+(i-(lines.length-1)/2)*a.size*1.16;if(a.outline)ctx.strokeText(lines[i],a.x,y);ctx.fillText(lines[i],a.x,y)}
+  ctx.restore();
+ }
 }
-$('forget').onclick=()=>showReceipt('');
-document.addEventListener('visibilitychange',checkReceipt);
-window.addEventListener('storage',e=>{if(e.key===receiptKey)showReceipt(e.newValue);});
-try{const saved=localStorage.getItem(receiptKey);if(saved)showReceipt(saved);}catch{}
+$('addText').onclick=()=>{if(!image||sending||layers.length>=6)return;layers.push({text:'',font:'sans',color:'#ffffff',size:24,x:160,y:Math.min(215,120+layers.length*25),outline:true});selectedLayer=layers.length-1;syncText();$('message').focus();redraw()};
+$('removeText').onclick=()=>{if(!chosen()||sending)return;layers.splice(selectedLayer,1);selectedLayer=Math.min(selectedLayer,layers.length-1);if(!layers.length)$('moveText').checked=false;syncText();redraw()};
+$('layers').onchange=()=>{selectedLayer=Number($('layers').value);syncText()};
+for(const [id,key,number] of [['message','text'],['font','font'],['textColor','color'],['textSize','size',true],['textX','x',true],['textY','y',true],['outline','outline']]){
+ $(id).oninput=()=>{let a=chosen();if(!a||sending)return;a[key]=id==='outline'?$(id).checked:number?Number($(id).value):$(id).value;if(id==='textSize')$('textSizeOut').value=a.size;if(id==='message')$('layers').selectedOptions[0].textContent=(selectedLayer+1)+'. '+(a.text.trim().slice(0,26)||'New text');redraw()};
+}
+const receiptKey='isabella.lastReceipt.v1';
+let receipt=null,receiptTimer,receiptBusy=false;
+const fmt=v=>v?new Date(v).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+function readSaved(){
+ try{let raw=localStorage.getItem(receiptKey);if(!raw)return null;try{return JSON.parse(raw)}catch{return {id:raw,sent:null}}}catch{return null}
+}
+function storeReceipt(){try{if(receipt)localStorage.setItem(receiptKey,JSON.stringify(receipt));else localStorage.removeItem(receiptKey)}catch{}}
+function drawStatus(unavailable=false){
+ const r=receipt;let headline='No photo sent yet',detail='Your next photo will appear here.',icon='○',tone='';
+ $('receipt').hidden=!r;
+ if(r){
+  const late=r.sent&&Date.now()-Date.parse(r.sent)>=300000;
+  if(r.opened){headline='Opened';detail='Confirmed '+fmt(r.opened);icon='♥';tone='success'}
+  else if(r.delivered){headline='Delivered';detail='Saved on the mailbox '+fmt(r.delivered);icon='✓';tone='success'}
+  else if(unavailable){headline='Status unavailable';detail='Could not reach the status service. Retrying…';icon='!';tone='bad'}
+  else if(late){headline='Unable to deliver';detail='No delivery confirmation within 5 minutes. Still checking.';icon='!';tone='bad'}
+  else{headline='Sent';detail='Waiting for the mailbox to download it.';icon='✓'}
+  $('sentAt').textContent=fmt(r.sent)||'Uploaded';
+  $('deliveredAt').textContent=r.delivered?fmt(r.delivered):r.opened?'Confirmed by opening':late?'No confirmation yet':'Waiting for mailbox';
+  $('openedAt').textContent=r.opened?fmt(r.opened):'Waiting for Isabella';
+  $('sentStep').classList.add('done');$('deliveredStep').classList.toggle('done',!!(r.delivered||r.opened));$('openedStep').classList.toggle('done',!!r.opened);
+ }
+ $('confirmation').textContent=headline;$('statusDetail').textContent=detail;$('statusIcon').textContent=icon;$('statusCard').dataset.tone=tone;
+}
+function showReceipt(id){receipt=id?{id,sent:new Date().toISOString(),delivered:null,opened:null}:null;storeReceipt();clearTimeout(receiptTimer);drawStatus();checkReceipt()}
+async function checkReceipt(){
+ if(document.hidden||!receipt||receiptBusy)return;
+ clearTimeout(receiptTimer);const id=receipt.id;receiptBusy=true;let unavailable=false;
+ try{
+  const res=await fetch(UPLOAD_URL.replace(/upload$/,'receipt'),{method:'POST',body:id,signal:AbortSignal.timeout(10000),cache:'no-store'});
+  if(!res.ok)throw Error('status');
+  const d=await res.json();if(receipt?.id===id){receipt.delivered=d.delivered||receipt.delivered;receipt.opened=d.confirmed||receipt.opened;storeReceipt()}
+ }catch{unavailable=true}
+ finally{receiptBusy=false;drawStatus(unavailable&&receipt?.id===id);if(receipt&&!receipt.opened&&!document.hidden)receiptTimer=setTimeout(checkReceipt,10000)}
+}
+$('refreshReceipt').onclick=checkReceipt;$('forget').onclick=()=>showReceipt('');
+document.addEventListener('visibilitychange',()=>{clearTimeout(receiptTimer);if(!document.hidden)checkReceipt()});
+window.addEventListener('storage',e=>{if(e.key===receiptKey){receipt=readSaved();drawStatus();if(receipt&&!receipt.opened)checkReceipt()}});
+receipt=readSaved();drawStatus();if(receipt&&!receipt.opened)checkReceipt();
+const dlg=$('maintenanceDialog');
+let accessKey='',adminTimer,adminBusy=false;
+const ctlUrl=UPLOAD_URL.replace(/upload$/,'control');
+function statusMessage(s){$('maintenanceMessage').textContent=s}
+async function admin(action='status'){
+ if(!accessKey||adminBusy)return;
+ const key=accessKey;adminBusy=true;clearTimeout(adminTimer);$('restart').disabled=$('checkUpdate').disabled=$('unlock').disabled=true;
+ let ok=false;
+ try{
+ const res=await fetch(ctlUrl,{method:'POST',headers:{'x-maintenance-key':key},body:action,signal:AbortSignal.timeout(10000),cache:'no-store'});
+ const d=await res.json().catch(()=>({}));
+ if(key!==accessKey)return;
+ if(res.status===403){accessKey='';$('unlockForm').hidden=false;$('maintenanceBody').hidden=true;statusMessage('Incorrect maintenance key.');return}
+ if(!res.ok)throw Error(d.error||'Maintenance unavailable');
+ ok=true;$('unlockForm').hidden=true;$('maintenanceBody').hidden=false;$('maintenanceKey').value='';
+ $('deviceStatus').textContent=d.last_seen?(d.online?'Online · recent contact':'Offline · no recent contact'):'Waiting for Release 7';
+ $('deviceSeen').textContent=d.last_seen?'Last contact '+fmt(d.last_seen):'Install Release 7 to connect maintenance.';
+ $('deviceCard').dataset.tone=d.online?'success':'';
+ $('fw').textContent=d.firmware?'Release '+d.firmware:'—';
+ const sec=d.uptime_seconds;$('uptime').textContent=sec==null?'—':sec>=3600?Math.floor(sec/3600)+'h '+Math.floor(sec%3600/60)+'m':Math.floor(sec/60)+'m '+sec%60+'s';
+ $('signal').textContent=d.rssi==null?'—':d.rssi+' dBm';
+ const state=d.command_state, name=d.command==='restart'?'Restart':'Update check';
+ const label={queued:'Queued',dispatched:d.command==='restart'?'Restarting':'Requested',completed:d.command==='restart'?'Reconnected':'Check requested',expired:'Expired'};
+ $('commandState').textContent=state&&label[state]?label[state]:'None';
+ const busy=state==='queued'||state==='dispatched';$('restart').disabled=$('checkUpdate').disabled=!d.online||busy;
+ statusMessage(action==='status'?(state==='expired'?name+' expired. You may try again.':''):name+' queued. Waiting for the mailbox.');
+ }catch(e){if(key===accessKey)statusMessage(e.message||'Maintenance unavailable.')}
+ finally{adminBusy=false;$('unlock').disabled=false;if(dlg.open&&accessKey)adminTimer=setTimeout(()=>admin(),ok?10000:15000)}
+}
+$('maintenance').onclick=()=>{dlg.showModal();if(accessKey)admin();else $('maintenanceKey').focus()};
+$('closeMaintenance').onclick=()=>dlg.close();dlg.addEventListener('close',()=>clearTimeout(adminTimer));
+$('unlockForm').onsubmit=e=>{e.preventDefault();accessKey=$('maintenanceKey').value.trim();admin()};
+$('restart').onclick=()=>{if(confirm('Restart the mailbox when it is idle?'))admin('restart')};
+$('checkUpdate').onclick=()=>admin('update');
+$('lock').onclick=()=>{accessKey='';clearTimeout(adminTimer);$('maintenanceBody').hidden=true;$('unlockForm').hidden=false;$('maintenanceKey').value='';statusMessage('Maintenance locked.')};
+$('preview').addEventListener('dragover',e=>{if(!sending)e.preventDefault()});
+$('preview').addEventListener('drop',e=>{e.preventDefault();if(sending||!e.dataTransfer.files.length)return;try{fileInput.files=e.dataTransfer.files;fileInput.dispatchEvent(new Event('change'))}catch{statusEl.textContent='Use Choose photo to select the image.'}});
+
 sendButton.addEventListener('click',async()=>{
  if(!image||loading||sending)return;sending=true;pointers.clear();setBusy();statusEl.textContent='Sending…';
- try{flushDraw();const preparedBlob=canvasToRGB565Blob();if(preparedBlob.size!==EXPECTED_BYTES)throw Error('Invalid image size');const response=await fetch(UPLOAD_URL,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:preparedBlob,cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||data.error||'Upload failed');statusEl.textContent='Sent ✓';showReceipt(data.receipt);}catch(e){statusEl.textContent='Upload failed: '+e.message;}finally{sending=false;setBusy();}
+ try{flushDraw();const preparedBlob=canvasToRGB565Blob();if(preparedBlob.size!==EXPECTED_BYTES)throw Error('Invalid image size');const response=await fetch(UPLOAD_URL,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:preparedBlob,cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||data.error||'Upload failed');statusEl.textContent='Photo uploaded.';showReceipt(data.receipt);}catch(e){statusEl.textContent='Upload failed: '+e.message;}finally{sending=false;setBusy();}
 });
-</script></body></html>
+</script>
+</body></html>
